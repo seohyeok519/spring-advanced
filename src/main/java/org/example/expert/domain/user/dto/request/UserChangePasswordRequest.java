@@ -1,6 +1,9 @@
 package org.example.expert.domain.user.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,5 +16,9 @@ public class UserChangePasswordRequest {
     @NotBlank
     private String oldPassword;
     @NotBlank
+    @NotNull(message = "새비밀번호를 입력해주세요")
+    @Size(min = 8, message = "비밀번호는 8자 이상과 대문자와 숫자를 포함해 입력해주세요")
+    @Pattern(regexp = ".\\d.*",message = "비밀번호는 8자 이상과 대문자와 숫자를 포함해 입력해주세요")
+    @Pattern(regexp = ".*[A-Z].*",message = "비밀번호는 8자 이상과 대문자와 숫자를 포함해 입력해주세요")
     private String newPassword;
 }
